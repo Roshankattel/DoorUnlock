@@ -8,20 +8,35 @@ load('api_events.js');
 
 let F_reset = ffi('void mgos_config_reset(int)');
 
-let ping = 0, led;
+let ping = 0;
+let ledPin = Cfg.get('hardware.ledPin');
 let relayPin = Cfg.get('hardware.relayPin');
 let relayStat = Cfg.get('hardware.initialRelayStat'); //initial status of relay
 let reset = 0;
 let reset_id;
 
 GPIO.setup_output(relayPin, relayStat);
+GPIO.setup_output(ledPin, 0);
+
+let startBlink = function () {
+  GPIO.blink(ledPin, 500, 500);
+};
+
+let stopBlink = function () {
+  GPIO.blink(ledPin, 0, 0);
+  GPIO.write(ledPin, 1);
+};
+
+startBlink();
 
 function unlock() {
   GPIO.write(relayPin, !relayStat);
+  GPIO.write(ledPin, false);
   print('Door lock open');
   Timer.set(Cfg.get('hardware.pulseTm'), 0, function () {
     print('Door lock closed');
     GPIO.write(relayPin, relayStat);
+    GPIO.write(ledPin, true);
   }, null);
 }
 
@@ -57,5 +72,6 @@ Event.addHandler(Event.CLOUD_CONNECTED, function (ev, evdata, ud) {
     print("cloud connected");
     Timer.del(reset_id);
   }
+  stopBlink();
   reset = 1;
 }, null);
