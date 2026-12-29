@@ -9,7 +9,7 @@ mongoose_os_version: 2.19.1
 
 config_schema:
   - ["hardware", "o", {title: "Hardware pin mappings"}]
-  - ["hardware.relayPin", "i", 14, {title: "D1 in wemos for door unlock"}]
+  - ["hardware.relayPin", "i", 14, {title: "D5 in wemos for door unlock"}]
   - ["hardware.pulseTm", "i", 100, {title: "relay pin ontime"}]
   - ["hardware.initialRelayStat", "b", false, {title: "initial relay status"}]
   - ["hardware.unlock", "b", false, {title: "unlock from hotspot"}]
